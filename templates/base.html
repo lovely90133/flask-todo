@@ -17,7 +17,19 @@
         <form class="ui form" action="/add" method="post">
             <div class="field">
                 <label>Todo Title</label>
-                <input type="text" name="title" placeholder="Enter Todo..."><br>
+                <input type="text" name="title" placeholder="Enter Todo..." required>
+            </div>
+            <div class="field">
+                <label>Priority</label>
+                <select name="priority" class="ui dropdown">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Due Date</label>
+                <input type="date" name="due_date">
             </div>
             <button class="ui blue button" type="submit">Add</button>
         </form>
@@ -34,8 +46,22 @@
             <span class="ui green label">Completed</span>
             {% endif %}
 
-            <a class="ui blue button" href="/update/{{ todo.id }}">Update</a>
-            <a class="ui red button" href="/delete/{{ todo.id }}">Delete</a>
+            {% if todo.priority == 'high' %}
+            <span class="ui red label">High Priority</span>
+            {% elif todo.priority == 'medium' %}
+            <span class="ui yellow label">Medium Priority</span>
+            {% else %}
+            <span class="ui green label">Low Priority</span>
+            {% endif %}
+
+            {% if todo.due_date %}
+            <span class="ui blue label">Due: {{ todo.due_date.strftime('%Y-%m-%d') }}</span>
+            {% endif %}
+
+            <div style="margin-top: 10px;">
+                <a class="ui blue button" href="/update/{{ todo.id }}">Update</a>
+                <a class="ui red button" href="/delete/{{ todo.id }}">Delete</a>
+            </div>
         </div>
         {% endfor %}
     </div>
